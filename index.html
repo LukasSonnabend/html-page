@@ -82,6 +82,8 @@
             max-width: 1400px;
             margin: 0 auto;
             padding: 40px 20px;
+            display: flex;
+            justify-content: center;
         }
 
         /* Profile Section */
@@ -90,6 +92,12 @@
             grid-template-columns: repeat(5, 1fr);
             gap: 24px;
             grid-auto-rows: max-content;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .projects-container {
+            display: contents;
         }
 
         /* Profile Card */
@@ -193,11 +201,6 @@
         .btn-secondary:hover {
             border-color: #0099ff;
             color: #0099ff;
-        }
-
-        /* Projects Grid - Use display: contents to break out of grid */
-        .projects-grid {
-            display: contents;
         }
 
         /* Post Cards */
@@ -334,32 +337,32 @@
         }
 
         /* Grid Positioning for Projects */
-        .post-card:nth-child(2) {
+        .projects-container > .post-card:nth-child(1) {
             grid-column: 1;
             grid-row: 1;
         }
 
-        .post-card:nth-child(3) {
+        .projects-container > .post-card:nth-child(2) {
             grid-column: 2;
             grid-row: 1;
         }
 
-        .post-card:nth-child(4) {
+        .projects-container > .post-card:nth-child(3) {
             grid-column: 4;
             grid-row: 1;
         }
 
-        .post-card:nth-child(5) {
+        .projects-container > .post-card:nth-child(4) {
             grid-column: 5;
             grid-row: 1;
         }
 
-        .post-card:nth-child(6) {
+        .projects-container > .post-card:nth-child(5) {
             grid-column: 1 / 3;
             grid-row: 2;
         }
 
-        .post-card:nth-child(7) {
+        .projects-container > .post-card:nth-child(6) {
             grid-column: 4 / 6;
             grid-row: 2;
         }
@@ -445,7 +448,7 @@
             </div>
 
             <!-- Projects Grid -->
-            <div class="projects-grid">
+            <div class="projects-container">
                 <!-- Project 1: POWL Game -->
                 <div class="post-card">
                     <div class="post-header">
@@ -493,86 +496,29 @@
                     </div>
                 </div>
 
-                <!-- Placeholder Projects (3-6) -->
+                <!-- Project 3: AI Trip Planner -->
                 <div class="post-card">
                     <div class="post-header">
                         <div class="avatar">LS</div>
                         <div class="post-meta">
                             <div class="post-name">Lukas Sonnabend</div>
-                            <div class="post-time">Coming soon</div>
+                            <div class="post-time">1 week ago</div>
                         </div>
                     </div>
                     <div class="post-content">
-                        <div class="post-title">Project 3</div>
-                        <div class="post-description">Add your next project here. Update PORTFOLIO_DATA.md with project details and regenerate.</div>
+                        <div class="post-title">AI Trip Planner</div>
+                        <div class="post-description">An AI-powered trip planning application that generates personalized itineraries based on user preferences. It allows planning trips with cities and activities, providing recommendations and travel tips.</div>
                         <div class="tech-tags">
-                            <span class="tech-tag">Technology</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Gemini AI API</span>
+                            <span class="tech-tag">NestJS</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link">GitHub</a>
+                            <a href="https://trip-helper.sonnabend.xyz/" class="project-link">Live Demo</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="post-card">
-                    <div class="post-header">
-                        <div class="avatar">LS</div>
-                        <div class="post-meta">
-                            <div class="post-name">Lukas Sonnabend</div>
-                            <div class="post-time">Coming soon</div>
-                        </div>
-                    </div>
-                    <div class="post-content">
-                        <div class="post-title">Project 4</div>
-                        <div class="post-description">Add your next project here. Update PORTFOLIO_DATA.md with project details and regenerate.</div>
-                        <div class="tech-tags">
-                            <span class="tech-tag">Technology</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">GitHub</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="post-card">
-                    <div class="post-header">
-                        <div class="avatar">LS</div>
-                        <div class="post-meta">
-                            <div class="post-name">Lukas Sonnabend</div>
-                            <div class="post-time">Coming soon</div>
-                        </div>
-                    </div>
-                    <div class="post-content">
-                        <div class="post-title">Project 5</div>
-                        <div class="post-description">Add your next project here. Update PORTFOLIO_DATA.md with project details and regenerate.</div>
-                        <div class="tech-tags">
-                            <span class="tech-tag">Technology</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">GitHub</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="post-card">
-                    <div class="post-header">
-                        <div class="avatar">LS</div>
-                        <div class="post-meta">
-                            <div class="post-name">Lukas Sonnabend</div>
-                            <div class="post-time">Coming soon</div>
-                        </div>
-                    </div>
-                    <div class="post-content">
-                        <div class="post-title">Project 6</div>
-                        <div class="post-description">Add your next project here. Update PORTFOLIO_DATA.md with project details and regenerate.</div>
-                        <div class="tech-tags">
-                            <span class="tech-tag">Technology</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" class="project-link">GitHub</a>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </main>

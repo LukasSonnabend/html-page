@@ -52,3 +52,15 @@
 - Live Demo: https://endless-wordle.netlify.app
 
 **Grid Position:** Top-center-left (row 1, column 2)
+
+---
+### Project 3: AI Trip Planner
+**Status:** Featured
+**Last Updated:** 1 week ago 
+**Description:** An AI-powered trip planning application that generates personalized itineraries based on user preferences. It allows planning trips with cities and activities, providing recommendations and travel tips.
+**Technologies:**
+- React
+- Gemini AI API
+- NestJS
+**Links:**
+- Live Demo: https://trip-helper.sonnabend.xyz/
