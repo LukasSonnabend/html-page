@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lukas Sonnabend — Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #0f0f0f;
+        }
+
+        .feed-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .post-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .post-card:hover {
+            border-color: #444;
+            box-shadow: 0 4px 12px rgba(0, 245, 255, 0.1);
+        }
+
+        .post-header {
+            padding: 12px 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            border-bottom: 1px solid #222;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00f5ff, #0099ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #0f0f0f;
+            flex-shrink: 0;
+        }
+
+        .post-meta {
+            flex: 1;
+        }
+
+        .post-name {
+            font-weight: 600;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .post-time {
+            color: #888;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .post-content {
+            padding: 16px;
+        }
+
+        .post-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .post-description {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .tech-tag {
+            background: #0099ff;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .project-link {
+            color: #00f5ff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 12px;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .project-link:hover {
+            background: rgba(0, 245, 255, 0.2);
+            border-color: #00f5ff;
+        }
+
+        .post-footer {
+            padding: 8px 16px;
+            border-top: 1px solid #222;
+            display: flex;
+            gap: 20px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        .footer-action {
+            flex: 1;
+            text-align: center;
+            padding: 8px 0;
+            cursor: pointer;
+            transition: color 0.2s ease;
+            border-radius: 4px;
+        }
+
+        .footer-action:hover {
+            background: rgba(0, 245, 255, 0.1);
+            color: #00f5ff;
+        }
+
+        /* Profile header */
+        .profile-header {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00f5ff, #0099ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #0f0f0f;
+            font-size: 32px;
+            margin: 0 auto 16px;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .profile-title {
+            color: #888;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .profile-bio {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .profile-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #0099ff;
+            color: #fff;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #0086dd;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #0099ff;
+            padding: 8px 20px;
+            border: 1px solid #0099ff;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 153, 255, 0.1);
+        }
+
+        .top-nav {
+            background: #1a1a1a;
+            border-bottom: 1px solid #333;
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .nav-content {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .nav-link {
+            color: #888;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #00f5ff;
+        }
+
+        @media (max-width: 768px) {
+            .feed-container {
+                max-width: 100%;
+            }
+
+            .post-card {
+                margin-bottom: 8px;
+                border-radius: 0;
+            }
+
+            .profile-header {
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <div class="nav-content">
+            <div class="nav-title">Portfolio</div>
+            <div class="nav-links">
+                <a href="https://github.com" class="nav-link" target="_blank">GitHub</a>
+                <a href="https://linkedin.com" class="nav-link" target="_blank">LinkedIn</a>
+                <a href="mailto:hello@sonnabend.xyz" class="nav-link">Email</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Feed -->
+    <div style="padding: 24px 16px;">
+        <div class="feed-container">
+            <!-- Profile Card -->
+            <div class="profile-header">
+                <div class="profile-avatar">LS</div>
+                <div class="profile-name">Lukas Sonnabend</div>
+                <div class="profile-title">Full Stack Developer</div>
+                <div class="profile-bio">
+                    Building cool things with React, Node.js, and modern web technologies. Always learning, always shipping.
+                </div>
+                <div class="profile-buttons">
+                    <a href="#" class="btn-primary">Resume</a>
+                    <a href="mailto:hello@sonnabend.xyz" class="btn-secondary">Contact Me</a>
+                </div>
+            </div>
+
+
+            <!-- Project Posts -->
+            <div class="space-y-0">
+                <!-- Project 1 -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="avatar">LS</div>
+                        <div class="post-meta">
+                            <div class="post-name">Lukas Sonnabend</div>
+                            <div class="post-time">2 weeks ago</div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-title">Project Alpha</div>
+                        <div class="post-description">A cutting-edge web application built with React and Node.js. Features real-time collaboration, WebSocket support, and a sleek UI. Perfect for teams that need to work together seamlessly.</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">WebSocket</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link" target="_blank">View Project</a>
+                            <a href="#" class="project-link" target="_blank">GitHub</a>
+                            <a href="#" class="project-link" target="_blank">Live Demo</a>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <div class="footer-action">👍 Like</div>
+                        <div class="footer-action">💬 Comment</div>
+                        <div class="footer-action">↗️ Share</div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="avatar">LS</div>
+                        <div class="post-meta">
+                            <div class="post-name">Lukas Sonnabend</div>
+                            <div class="post-time">1 month ago</div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-title">Code Forge</div>
+                        <div class="post-description">A collaborative code editor with live syntax highlighting and version control integration. Built for distributed teams to code together in real-time with full git workflow support.</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Vue.js</span>
+                            <span class="tech-tag">WebSocket</span>
+                            <span class="tech-tag">Git API</span>
+                            <span class="tech-tag">TypeScript</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link" target="_blank">View Project</a>
+                            <a href="#" class="project-link" target="_blank">GitHub</a>
+                            <a href="#" class="project-link" target="_blank">Live Demo</a>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <div class="footer-action">👍 Like</div>
+                        <div class="footer-action">💬 Comment</div>
+                        <div class="footer-action">↗️ Share</div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="avatar">LS</div>
+                        <div class="post-meta">
+                            <div class="post-name">Lukas Sonnabend</div>
+                            <div class="post-time">6 weeks ago</div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-title">DataViz Pro</div>
+                        <div class="post-description">Advanced data visualization dashboard with interactive charts and real-time analytics. Transform raw data into actionable insights with beautiful, interactive visualizations.</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">D3.js</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">React</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link" target="_blank">View Project</a>
+                            <a href="#" class="project-link" target="_blank">GitHub</a>
+                            <a href="#" class="project-link" target="_blank">Live Demo</a>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <div class="footer-action">👍 Like</div>
+                        <div class="footer-action">💬 Comment</div>
+                        <div class="footer-action">↗️ Share</div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="avatar">LS</div>
+                        <div class="post-meta">
+                            <div class="post-name">Lukas Sonnabend</div>
+                            <div class="post-time">2 months ago</div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-title">Task Master</div>
+                        <div class="post-description">Full-featured project management tool with Kanban boards and team collaboration features. Streamline your workflow and keep your team on the same page.</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Next.js</span>
+                            <span class="tech-tag">Tailwind</span>
+                            <span class="tech-tag">Firebase</span>
+                            <span class="tech-tag">Realtime DB</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link" target="_blank">View Project</a>
+                            <a href="#" class="project-link" target="_blank">GitHub</a>
+                            <a href="#" class="project-link" target="_blank">Live Demo</a>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <div class="footer-action">👍 Like</div>
+                        <div class="footer-action">💬 Comment</div>
+                        <div class="footer-action">↗️ Share</div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="avatar">LS</div>
+                        <div class="post-meta">
+                            <div class="post-name">Lukas Sonnabend</div>
+                            <div class="post-time">3 months ago</div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-title">Analytics Hub</div>
+                        <div class="post-description">SaaS analytics platform with machine learning insights and predictive modeling. Harness the power of AI to discover patterns in your data.</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">ML/AI</span>
+                            <span class="tech-tag">AWS</span>
+                            <span class="tech-tag">React</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link" target="_blank">View Project</a>
+                            <a href="#" class="project-link" target="_blank">GitHub</a>
+                            <a href="#" class="project-link" target="_blank">Live Demo</a>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <div class="footer-action">👍 Like</div>
+                        <div class="footer-action">💬 Comment</div>
+                        <div class="footer-action">↗️ Share</div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="avatar">LS</div>
+                        <div class="post-meta">
+                            <div class="post-name">Lukas Sonnabend</div>
+                            <div class="post-time">4 months ago</div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-title">CloudSync</div>
+                        <div class="post-description">Cross-platform file sync solution with end-to-end encryption and offline support. Keep your files secure and synchronized across all your devices.</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Electron</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">Crypto</span>
+                            <span class="tech-tag">S3</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link" target="_blank">View Project</a>
+                            <a href="#" class="project-link" target="_blank">GitHub</a>
+                            <a href="#" class="project-link" target="_blank">Live Demo</a>
+                        </div>
+                    </div>
+                    <div class="post-footer">
+                        <div class="footer-action">👍 Like</div>
+                        <div class="footer-action">💬 Comment</div>
+                        <div class="footer-action">↗️ Share</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle like button
+        document.querySelectorAll('.footer-action').forEach(action => {
+            action.addEventListener('click', function() {
+                if (this.textContent.includes('👍')) {
+                    this.textContent = this.textContent === '👍 Like' ? '👍 Liked' : '👍 Like';
+                    this.style.color = this.textContent.includes('Liked') ? '#0099ff' : '#888';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
